@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Untuk Najwa ✨</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:black;color:white;overflow:hidden}
+
+/* OPENING */
+#opening{position:fixed;inset:0;z-index:10}
+#opening video{width:100%;height:100%;object-fit:cover}
+.enter{
+ position:absolute;bottom:8%;left:50%;transform:translateX(-50%);
+ padding:16px 44px;border-radius:30px;
+ background:rgba(255,255,255,.95);
+ border:none;font-size:18px;font-weight:600;cursor:pointer
+}
+
+/* SKY */
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+.moon{
+ position:absolute;top:10%;right:12%;
+ width:140px;height:140px;border-radius:50%;
+ background:radial-gradient(circle,#fff,#ddd);
+ box-shadow:0 0 40px rgba(255,255,255,.6);
+ animation:floatMoon 8s ease-in-out infinite
+}
+@keyframes floatMoon{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(15px)}
+}
+.stars{
+ position:absolute;inset:0;
+ background:
+  radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+  radial-gradient(1.5px 1.5px at 40% 60%, #fff, transparent),
+  radial-gradient(2px 2px at 70% 20%, #fff, transparent),
+  radial-gradient(1px 1px at 80% 50%, #fff, transparent),
+  radial-gradient(1.5px 1.5px at 60% 80%, #fff, transparent);
+ animation:twinkle 6s ease-in-out infinite alternate
+}
+@keyframes twinkle{
+ from{opacity:.4}
+ to{opacity:.9}
+}
+
+/* METEOR */
+canvas{position:fixed;inset:0;z-index:1;pointer-events:none}
+
+/* SLIDE */
+#popup{
+ position:fixed;inset:0;
+ display:none;justify-content:center;align-items:center;
+ background:rgba(0,0,0,.75);z-index:3
+}
+.slide{
+ width:92%;max-width:1100px;height:82%;
+ display:flex;gap:30px;
+ background:
+  linear-gradient(rgba(10,15,40,.85),rgba(5,5,20,.9)),
+  url('https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3');
+ background-size:cover;
+ backdrop-filter:blur(12px);
+ border-radius:22px;padding:35px;
+ animation:cinema .9s
+}
+@keyframes cinema{
+ from{opacity:0;transform:translateY(60px) scale(.95)}
+ to{opacity:1}
+}
+.slide img{
+ width:38%;border-radius:18px;object-fit:cover;
+ filter:drop-shadow(0 0 25px rgba(255,255,255,.25))
+}
+.content{flex:1;overflow-y:auto;padding-right:10px}
+.content h2{font-size:2.5em;margin-bottom:18px}
+.content p{line-height:1.9;font-size:1.05em;opacity:.96}
+
+/* ENDING */
+#ending{
+ position:fixed;inset:0;
+ display:none;justify-content:center;align-items:center;
+ background:black;z-index:5;text-align:center
+}
+.light-text{
+ font-size:3.5em;font-weight:600;
+ background:linear-gradient(90deg,#fff,#ffeaa7,#fff);
+ background-size:200%;
+ -webkit-background-clip:text;
+ color:transparent;
+ animation:shine 4s linear infinite;
+ text-shadow:0 0 30px rgba(255,255,255,.8)
+}
+@keyframes shine{
+ from{background-position:0%}
+ to{background-position:200%}
+}
+#ending p{
+ margin-top:25px;font-size:1.2em;opacity:.85;
+ animation:fade 6s forwards
+}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+audio{display:none}
+</style>
+</head>
+
+<body>
+
+<!-- OPENING -->
+<div id="opening">
+ <video autoplay muted>
+  <source src="opening.mp4" type="video/mp4">
+ </video>
+ <button class="enter" onclick="start()">Masuk ke Cerita ✨</button>
+</div>
+
+<!-- SKY -->
+<div id="sky">
+ <div class="moon"></div>
+ <div class="stars"></div>
+</div>
+
+<canvas id="meteor"></canvas>
+
+<!-- SLIDE -->
+<div id="popup">
+ <div class="slide">
+  <img id="img">
+  <div class="content">
+   <h2 id="title"></h2>
+   <p id="text"></p>
+  </div>
+ </div>
+</div>
+
+<!-- ENDING -->
+<div id="ending">
+ <div>
+  <h1 class="light-text">NAJWA</h1>
+  <p>
+   Di bawah bulan yang sama,<br>
+   dan langit malam yang tenang,<br><br>
+   semoga kamu selalu menemukan cahaya,<br>
+   bahkan ketika dunia terasa gelap.<br><br>
+   Selamat ulang tahun 🤍
+  </p>
+ </div>
+</div>
+
+<audio id="music" src="sparkle.mp3"></audio>
+
+<script>
+const slides=[
+{
+ title:"Harapan",
+ img:"https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif",
+ text:`Najwa,
+di bawah langit malam yang tenang ini,
+aku berharap kamu selalu merasa cukup.
+
+Cukup kuat untuk bertahan,
+cukup lembut untuk merasakan,
+dan cukup berharga
+untuk dicintai tanpa syarat.`
+},
+{
+ title:"Kenangan",
+ img:"https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif",
+ text:`Ada kenangan yang mungkin tidak sempurna,
+tapi tetap hangat ketika diingat.
+
+Seperti malam yang sunyi,
+tidak ramai,
+namun selalu setia menemani.`
+},
+{
+ title:"Takdir",
+ img:"https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif",
+ text:`Takdir tidak selalu datang dengan suara keras.
+Kadang ia hadir pelan,
+lalu tinggal lama.
+
+Seperti kamu,
+yang diam-diam berarti.`
+},
+{
+ title:"Impian",
+ img:"https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif",
+ text:`Jika suatu hari mimpimu terasa jauh,
+ingatlah,
+langit malam saja
+menyimpan jutaan cahaya kecil.
+
+Dan satu di antaranya
+adalah kamu.`
+},
+{
+ title:"Masa Depan",
+ img:"https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif",
+ text:`Semoga masa depanmu
+tidak selalu mudah,
+tapi selalu hangat.
+
+Dipenuhi pelukan kecil,
+tawa sederhana,
+dan malam yang damai.`
+},
+{
+ title:"Untuk Najwa",
+ img:"https://media.giphy.com/media/5GoVLqeAOo6PK/giphy.gif",
+ text:`Selamat ulang tahun, Najwa.
+
+Jika dunia terasa dingin,
+semoga kamu selalu menemukan
+tempat untuk pulang.
+
+Dan jika kamu lupa betapa berharganya dirimu,
+ingatlah —
+ini dibuat,
+hanya untukmu.`
+}
+];
+
+let i=0;
+const popup=document.getElementById("popup");
+const music=document.getElementById("music");
+
+/* START */
+function start(){
+ opening.style.display="none";
+ popup.style.display="flex";
+ music.volume=0;
+ music.play();
+ let v=0;
+ let fade=setInterval(()=>{
+  v+=0.02;music.volume=v;
+  if(v>=1) clearInterval(fade);
+ },100);
+ show();
+}
+
+/* SLIDE */
+function show(){
+ img.src=slides[i].img;
+ title.innerText=slides[i].title;
+ text.innerText=slides[i].text;
+}
+
+/* SWIPE */
+let sx=0;
+popup.addEventListener("touchstart",e=>sx=e.touches[0].clientX);
+popup.addEventListener("touchend",e=>{
+ let ex=e.changedTouches[0].clientX;
+ if(sx-ex>60) next();
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="ArrowRight") next();
+});
+
+/* NEXT */
+function next(){
+ i++;
+ if(i>=slides.length){
+  popup.style.display="none";
+  document.getElementById("ending").style.display="flex";
+  let fade=setInterval(()=>{
+   music.volume-=0.02;
+   if(music.volume<=0) clearInterval(fade);
+  },120);
+ }else show();
+}
+
+/* METEOR */
+const c=document.getElementById("meteor");
+const ctx=c.getContext("2d");
+c.width=innerWidth;c.height=innerHeight;
+let meteors=[];
+setInterval(()=>{
+ meteors.push({
+  x:Math.random()*c.width,
+  y:-20,
+  vx:3,
+  vy:7,
+  life:120
+ });
+},500);
+
+function animate(){
+ ctx.clearRect(0,0,c.width,c.height);
+ meteors.forEach(m=>{
+  ctx.strokeStyle="rgba(255,255,255,.8)";
+  ctx.beginPath();
+  ctx.moveTo(m.x,m.y);
+  ctx.lineTo(m.x-m.vx*6,m.y-m.vy*6);
+  ctx.stroke();
+  m.x+=m.vx;m.y+=m.vy;m.life--;
+ });
+ meteors=meteors.filter(m=>m.life>0);
+ requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
